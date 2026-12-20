@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>pooplesOS</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◉</span>
+        <div>
+          <strong>pooplesOS</strong>
+          <small>passive patrol detector</small>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="radar" type="button" title="Live Radar">Live Radar</button>
+        <button class="tab" data-tab="sightings" type="button" title="Marked Sightings &amp; Correlations">Sightings</button>
+        <button class="tab" data-tab="watchlist" type="button" title="Watchlist / Ignore">Watchlist</button>
+      </nav>
+      <div class="pills">
+        <span id="pill-mode" class="pill">LIVE</span>
+        <span id="pill-wifi" class="pill">Wi-Fi</span>
+        <span id="pill-ble" class="pill">BLE off</span>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-radar" class="view active">
+        <div class="radar-panel">
+          <div class="panel-head">
+            <h1>RADAR</h1>
+            <p>Passive RSSI visualization — not location</p>
+          </div>
+          <div class="legend">
+            <span><i class="dot wifi"></i>Wi-Fi only</span>
+            <span><i class="dot priority"></i>Priority</span>
+            <span><i class="dot fleet"></i>Fleet</span>
+            <span><i class="dot commercial"></i>Commercial</span>
+            <span><i class="dot residential"></i>Residential</span>
+          </div>
+          <div class="scope-wrap">
+            <canvas id="radar" width="300" height="300"></canvas>
+          </div>
+          <div class="radar-foot">
+            <span id="count-wifi">Wi-Fi radar points 0</span>
+            <span id="count-ble">BLE devices 0</span>
+            <span id="last-refresh">Last refresh —</span>
+          </div>
+        </div>
+        <div class="cards-panel">
+          <div class="cards-head">
+            <h2>Devices</h2>
+            <span id="device-count">0 live</span>
+          </div>
+          <div id="device-cards" class="cards"></div>
+        </div>
+      </section>
+
+      <section id="view-sightings" class="view">
+        <div class="split">
+          <div class="panel">
+            <h2>Marked Sightings</h2>
+            <div id="sightings-list" class="stack"></div>
+          </div>
+          <div class="panel">
+            <h2>Correlations</h2>
+            <p class="hint">MACs, OUI prefixes, and SSIDs that repeat across patrol marks.</p>
+            <div id="correlations-list" class="stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-watchlist" class="view">
+        <div class="split">
+          <div class="panel">
+            <h2>Watchlist</h2>
+            <p class="hint">Promoted signatures classify as Priority.</p>
+            <div id="watchlist-list" class="stack"></div>
+          </div>
+          <div class="panel">
+            <h2>Ignore</h2>
+            <p class="hint">Suppressed false positives stay off the live radar.</p>
+            <div id="ignore-list" class="stack"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="controls">
+      <button id="btn-mark" class="btn mark" type="button">MARK PATROL CAR</button>
+      <button id="btn-ble" class="btn ble" type="button">START BLE</button>
+      <button id="btn-mute" class="btn mute" type="button">MUTE ALERTS</button>
+    </footer>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

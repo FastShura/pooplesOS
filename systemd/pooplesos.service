@@ -1,0 +1,19 @@
+[Unit]
+Description=pooplesOS passive Wi-Fi/BLE patrol detector
+After=network.target bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/pooplesOS
+Environment=WIFI_IFACE=wlan1
+Environment=POOPLES_PORT=8080
+Environment=POOPLES_DB=/opt/pooplesOS/data/pooplesos.db
+ExecStartPre=-/opt/pooplesOS/scripts/setup_monitor.sh wlan1
+ExecStart=/opt/pooplesOS/.venv/bin/python -m pooplesos --iface wlan1 --host 0.0.0.0 --port 8080
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

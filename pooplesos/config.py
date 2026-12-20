@@ -21,6 +21,25 @@ def _env_flag(name: str, default: bool = False) -> bool:
     return raw.strip().lower() in {"1", "true", "yes", "on"}
 
 
+def has_wireless_interface() -> bool:
+    net = Path("/sys/class/net")
+    if not net.exists():
+        return False
+    for iface in net.iterdir():
+        if (iface / "wireless").exists() or (iface / "phy80211").exists():
+            return True
+    return False
+
+
+def default_demo_mode() -> bool:
+    """Use simulated radios when no monitor-mode hardware is present."""
+    if os.environ.get("DEMO_MODE") is not None:
+        return _env_flag("DEMO_MODE")
+    if _env_flag("LIVE_MODE"):
+        return False
+    return not has_wireless_interface()
+
+
 @dataclass
 class Settings:
     demo_mode: bool = False
@@ -42,10 +61,10 @@ class Settings:
     @classmethod
     def from_env(cls, **overrides: object) -> "Settings":
         settings = cls(
-            demo_mode=_env_flag("DEMO_MODE"),
+            demo_mode=default_demo_mode(),
             wifi_iface=os.environ.get("WIFI_IFACE") or None,
             host=os.environ.get("POOPLES_HOST", "0.0.0.0"),
-            port=int(os.environ.get("POOPLES_PORT", "8080")),
+            port=int(os.environ.get("POOPLES_PORT") or os.environ.get("PORT") or "8080"),
             db_path=Path(os.environ.get("POOPLES_DB", str(DEFAULT_DB))),
             alert_rssi_threshold=int(os.environ.get("ALERT_RSSI_THRESHOLD", "-70")),
             enable_ble_on_start=_env_flag("BLE_ON_START"),

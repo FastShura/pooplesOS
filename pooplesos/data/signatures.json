@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "notes": "Extensible signature database. Promote from the UI writes user entries into SQLite; this file is the shipped baseline. WatchGuard Video (in-car cameras) is distinct from WatchGuard Technologies (firewalls). Axon Enterprise / TASER is distinct from Axon Networks and Axon Digital Design.",
+  "categories": {
+    "Priority": {
+      "label": "Priority / LE / Public Safety",
+      "color": "#ff2bd6"
+    },
+    "Fleet": {
+      "label": "Fleet / Cellular Router",
+      "color": "#ff9f1a"
+    },
+    "Commercial": {
+      "label": "Commercial",
+      "color": "#00e5ff"
+    },
+    "Residential": {
+      "label": "Residential",
+      "color": "#e8eef5"
+    },
+    "Wi-Fi only": {
+      "label": "Wi-Fi only",
+      "color": "#8b97a8"
+    }
+  },
+  "oui": [
+    {"prefix": "00:25:DF", "vendor": "Axon Enterprise, Inc.", "category": "Priority", "note": "Axon bodycam, TASER, dock, and Fleet gear"},
+    {"prefix": "00:1D:96", "vendor": "WatchGuard Video", "category": "Priority", "note": "WatchGuard in-car video (Motorola Solutions)"},
+    {"prefix": "00:04:7D", "vendor": "Motorola Solutions Inc.", "category": "Priority", "note": "Motorola Solutions public-safety radios and gear"},
+    {"prefix": "00:18:85", "vendor": "Motorola Solutions Inc.", "category": "Priority", "note": "Motorola Solutions public-safety radios and gear"},
+    {"prefix": "00:1F:92", "vendor": "Motorola Solutions Inc.", "category": "Priority", "note": "Motorola Solutions public-safety radios and gear"},
+    {"prefix": "4C:CC:34", "vendor": "Motorola Solutions Inc.", "category": "Priority", "note": "Motorola Solutions public-safety radios and gear"},
+    {"prefix": "10:74:6F", "vendor": "Motorola Solutions Malaysia", "category": "Priority", "note": "Motorola Solutions public-safety radios and gear"},
+    {"prefix": "00:22:AF", "vendor": "Safety Vision, LLC", "category": "Priority", "note": "Safety Vision fleet/public-safety video"},
+    {"prefix": "00:23:BD", "vendor": "Digital Ally, Inc.", "category": "Priority", "note": "Digital Ally in-car and body video"},
+    {"prefix": "9C:83:BF", "vendor": "PRO-VISION, Inc.", "category": "Priority", "note": "PRO-VISION fleet/public-safety video"},
+    {"prefix": "4C:36:4E", "vendor": "Panasonic Connect Co., Ltd.", "category": "Priority", "note": "Panasonic Connect rugged/Toughbook-class gear"},
+    {"prefix": "B8:20:8E", "vendor": "Panasonic Connect Co., Ltd.", "category": "Priority", "note": "Panasonic Connect rugged/Toughbook-class gear"},
+    {"prefix": "00:30:44", "vendor": "CradlePoint, Inc", "category": "Fleet", "note": "CradlePoint vehicle/cellular router"},
+    {"prefix": "00:E0:1C", "vendor": "CradlePoint, Inc", "category": "Fleet", "note": "CradlePoint vehicle/cellular router"},
+    {"prefix": "00:A0:D5", "vendor": "Sierra Wireless", "category": "Fleet", "note": "Sierra Wireless / AirLink cellular router"},
+    {"prefix": "64:CE:6E", "vendor": "Sierra Wireless", "category": "Fleet", "note": "Sierra Wireless / AirLink cellular router"},
+    {"prefix": "84:DB:2F", "vendor": "Sierra Wireless", "category": "Fleet", "note": "Sierra Wireless / AirLink cellular router"},
+    {"prefix": "CC:93:4A", "vendor": "Sierra Wireless", "category": "Fleet", "note": "Sierra Wireless / AirLink cellular router"},
+    {"prefix": "28:A3:31", "vendor": "Sierra Wireless", "category": "Fleet", "note": "Sierra Wireless / AirLink cellular router"},
+    {"prefix": "50:13:9D", "vendor": "Sierra Wireless, ULC", "category": "Fleet", "note": "Sierra Wireless / AirLink cellular router"},
+    {"prefix": "10:56:CA", "vendor": "Peplink International Ltd.", "category": "Fleet", "note": "Peplink vehicle/cellular router"},
+    {"prefix": "D4:13:F8", "vendor": "Peplink International Ltd.", "category": "Fleet", "note": "Peplink vehicle/cellular router"},
+    {"prefix": "00:11:6E", "vendor": "Peplink International Ltd.", "category": "Fleet", "note": "Peplink vehicle/cellular router"},
+    {"prefix": "6C:A3:D3", "vendor": "Peplink International Ltd.", "category": "Fleet", "note": "Peplink vehicle/cellular router"},
+    {"prefix": "00:24:E6", "vendor": "In Motion Technology Inc.", "category": "Fleet", "note": "InMotion vehicle gateway"},
+    {"prefix": "00:14:3E", "vendor": "AirLink Communications", "category": "Fleet", "note": "AirLink cellular router"},
+    {"prefix": "00:0F:92", "vendor": "Microhard Systems Inc.", "category": "Fleet", "note": "Microhard vehicle/industrial radio"},
+    {"prefix": "00:1B:D3", "vendor": "Panasonic Corporation AVC Networks Company", "category": "Commercial", "note": "Consumer Panasonic; Toughbooks often use other NICs"},
+    {"prefix": "00:01:21", "vendor": "WatchGuard Technologies, Inc.", "category": "Commercial", "note": "WatchGuard firewall — not in-car video"},
+    {"prefix": "00:90:7F", "vendor": "WatchGuard Technologies, Inc.", "category": "Commercial", "note": "WatchGuard firewall — not in-car video"}
+  ],
+  "ssid_patterns": [
+    {"pattern": "(?i)\\baxon\\b", "category": "Priority", "note": "Axon SSID"},
+    {"pattern": "(?i)watchguard", "category": "Priority", "note": "WatchGuard SSID"},
+    {"pattern": "(?i)motorola.?solutions", "category": "Priority", "note": "Motorola Solutions SSID"},
+    {"pattern": "(?i)\\bgetac\\b", "category": "Priority", "note": "Getac rugged laptop"},
+    {"pattern": "(?i)toughbook", "category": "Priority", "note": "Panasonic Toughbook"},
+    {"pattern": "(?i)\\bwhelen\\b", "category": "Priority", "note": "Whelen warning equipment"},
+    {"pattern": "(?i)\\bstalker\\b", "category": "Priority", "note": "Stalker radar"},
+    {"pattern": "(?i)digital.?ally", "category": "Priority", "note": "Digital Ally"},
+    {"pattern": "(?i)safety.?vision", "category": "Priority", "note": "Safety Vision"},
+    {"pattern": "(?i)\\bcoban\\b", "category": "Priority", "note": "COBAN in-car video"},
+    {"pattern": "(?i)cradlepoint", "category": "Fleet", "note": "CradlePoint SSID"},
+    {"pattern": "(?i)\\bcp[-_]", "category": "Fleet", "note": "CradlePoint default-style SSID"},
+    {"pattern": "(?i)sierra.?wireless|airlink", "category": "Fleet", "note": "Sierra Wireless / AirLink SSID"},
+    {"pattern": "(?i)peplink|pepwave|max.?br1|max.?transit", "category": "Fleet", "note": "Peplink / Pepwave SSID"},
+    {"pattern": "(?i)\\bdigi[-_ ]?(?:transport|ix|tx|wr)", "category": "Fleet", "note": "Digi International cellular router SSID"},
+    {"pattern": "(?i)inmotion|in-motion", "category": "Fleet", "note": "InMotion SSID"},
+    {"pattern": "(?i)fleet|patrol.?wifi|mdt[-_]", "category": "Fleet", "note": "Generic fleet/MDT SSID"},
+    {"pattern": "(?i)xfinity|attwifi|starbucks|google.?starbucks|marriott|hilton|holiday.?inn|mcdonalds|boingo|cablewifi|optimumwifi|spectrumwifi|guest|hotel|airport", "category": "Commercial", "note": "Common commercial hotspot"},
+    {"pattern": "(?i)netgear|linksys|xfinitywifi|arris|belkin|tplink|tp-link|asus|home[-_]|my.?wifi|verizon|frontier|spectrum|cox[-_]|centurylink|googlehome|nest", "category": "Residential", "note": "Common residential gateway"}
+  ],
+  "ble_patterns": [
+    {"type": "oui", "value": "00:25:DF", "category": "Priority", "note": "Axon BLE OUI"},
+    {"type": "company_id", "value": "845", "category": "Priority", "note": "Bluetooth SIG company ID 0x034D TASER/Axon"},
+    {"type": "service_uuid", "value": "fe6b", "category": "Priority", "note": "Axon service UUID"},
+    {"type": "service_uuid", "value": "fc81", "category": "Priority", "note": "Axon service UUID"},
+    {"type": "service_uuid", "value": "fe6c", "category": "Priority", "note": "Axon service UUID"},
+    {"type": "service_data", "value": "BWCDEVICE", "category": "Priority", "note": "Axon body-worn camera advert tag"},
+    {"type": "name", "pattern": "(?i)axon|bwc|body.?cam|taser", "category": "Priority", "note": "Axon BLE name"},
+    {"type": "name", "pattern": "(?i)watchguard|motorola|getac|toughbook|whelen|stalker", "category": "Priority", "note": "Public-safety BLE name"},
+    {"type": "name", "pattern": "(?i)cradlepoint|sierra|airlink|peplink|pepwave|digi", "category": "Fleet", "note": "Fleet router BLE name"}
+  ],
+  "vendor_hints": [
+    {"pattern": "(?i)axon enterprise|taser international", "category": "Priority"},
+    {"pattern": "(?i)watchguard video", "category": "Priority"},
+    {"pattern": "(?i)motorola solutions", "category": "Priority"},
+    {"pattern": "(?i)cradlepoint", "category": "Fleet"},
+    {"pattern": "(?i)sierra wireless|airlink", "category": "Fleet"},
+    {"pattern": "(?i)peplink", "category": "Fleet"},
+    {"pattern": "(?i)in motion technology", "category": "Fleet"},
+    {"pattern": "(?i)digi international", "category": "Fleet"}
+  ]
+}

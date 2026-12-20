@@ -1,0 +1,16 @@
+[Unit]
+Description=pooplesOS Chromium kiosk
+After=pooplesos.service graphical.target
+Wants=pooplesos.service
+
+[Service]
+Type=simple
+User=pi
+Environment=DISPLAY=:0
+Environment=POOPLES_URL=http://127.0.0.1:8080
+ExecStart=/opt/pooplesOS/scripts/start_kiosk.sh
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical.target
